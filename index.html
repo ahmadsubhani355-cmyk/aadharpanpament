@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment Confirmation • UTR Submit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- Left: QR / Instructions -->
+    <section class="card pad">
+      <div class="row" style="justify-content:space-between; align-items:center">
+        <h1 id="brand">Pay via UPI</h1>
+        <span class="tag" title="Secure">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3C7 3 3 7 3 12s4 9 9 9 9-4 9-9-4-9-9-9Zm4.3 7.3-4.6 4.6-2-2a1 1 0 0 0-1.4 1.4l2.7 2.7a1 1 0 0 0 1.4 0l5.3-5.3a1 1 0 1 0-1.4-1.4Z" fill="currentColor"/></svg>
+          Payment Page
+        </span>
+      </div>
+      <p class="muted">Scan the QR to pay. After successful payment, enter the UTR/UPI Ref. No. and submit. Your reference will be sent on WhatsApp automatically.</p>
+      <div class="qrbox">
+        <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=upi%3A%2F%2Fpay" alt="Payment QR Code" />
+      </div>
+      <div class="footer">Need help? Contact us on WhatsApp after submitting your UTR.</div>
+    </section>
+
+    <!-- Right: UTR Form -->
+    <section class="card pad">
+      <h2 style="margin:0 0 6px; font-size:22px">Payment Reference</h2>
+      <div class="muted">Enter your <strong>UTR / UPI Reference Number</strong> from your payment receipt.</div>
+
+      <form id="utrForm" class="fields" autocomplete="off">
+        <div>
+          <label for="customerName">Customer Name (optional)</label>
+          <input class="input" id="customerName" name="customerName" placeholder="e.g., Rahul Sharma" />
+        </div>
+        <div>
+          <label for="utr">UTR / UPI Ref. No. <span class="muted">(6–20 letters & numbers)</span></label>
+          <input class="input" id="utr" name="utr" required maxlength="24" placeholder="e.g., 2XXXXXXXXXXXXX" />
+          <div id="utrError" class="error">Please enter a valid UTR / UPI Ref. No. (letters & numbers only, 6–20 chars).</div>
+        </div>
+        <div class="row">
+          <button type="submit" class="btn btn-primary">Submit & Send on WhatsApp</button>
+          <button type="button" id="copyBtn" class="btn btn-outline">Copy UTR</button>
+        </div>
+        <div id="okMsg" class="success">Opening WhatsApp with your details…</div>
+        <div class="notice">Tip: If WhatsApp doesn’t open automatically, ensure it’s installed/logged-in, or use WhatsApp Web.</div>
+      </form>
+
+      <hr style="border:none; height:1px; background:rgba(255,255,255,0.08); margin:18px 0"/>
+
+      <div class="fields">
+        <div>
+          <label for="phone">Merchant WhatsApp Number</label>
+          <input class="input" id="phone" value="7318432028" />
+        </div>
+        <div>
+          <label for="next">Redirect Link After Submit</label>
+          <input class="input" id="next" value="https://www.vlefastprint.in/register.php?ref=NzMxODQzMjAyOA==k" />
+        </div>
+        <div>
+          <label for="brandInput">Brand / Heading</label>
+          <input class="input" id="brandInput" placeholder="e.g., MyHub Payments" />
+        </div>
+        <button type="button" id="saveConfig" class="btn btn-outline">Save Settings</button>
+        <div class="notice">You can also pre-set these via URL query: <code>?phone=+919876543210&next=https://link&brand=MyHub&qr=https://image</code></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
